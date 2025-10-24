@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Tree view for medical services -->
+        <record id="view_medical_service_tree" model="ir.ui.view">
+            <field name="name">hospital.medical_service.tree</field>
+            <field name="model">hospital.medical_service</field>
+            <field name="arch" type="xml">
+                <tree string="Danh sách dịch vụ kỹ thuật" decoration-info="state=='ordered'" decoration-warning="state=='in_progress'" decoration-success="state=='completed'" decoration-muted="state=='cancelled'">
+                    <field name="service_id"/>
+                    <field name="service_name"/>
+                    <field name="patient_id"/>
+                    <field name="service_type"/>
+                    <field name="service_date"/>
+                    <field name="doctor_id"/>
+                    <field name="state" widget="badge"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form view for medical services -->
+        <record id="view_medical_service_form" model="ir.ui.view">
+            <field name="name">hospital.medical_service.form</field>
+            <field name="model">hospital.medical_service</field>
+            <field name="arch" type="xml">
+                <form string="Dịch vụ kỹ thuật y tế">
+                    <header>
+                        <button name="action_start" string="Bắt đầu" type="object" class="btn-primary" invisible="state != 'ordered'"/>
+                        <button name="action_complete" string="Hoàn thành" type="object" class="btn-success" invisible="state != 'in_progress'"/>
+                        <button name="action_cancel" string="Hủy" type="object" class="btn-secondary" invisible="state in ['completed', 'cancelled']"/>
+                        <field name="state" widget="statusbar" statusbar_visible="ordered,in_progress,completed"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="service_name" placeholder="Nhập tên dịch vụ"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="service_id"/>
+                                <field name="patient_id"/>
+                                <field name="service_name"/>
+                                <field name="service_type"/>
+                            </group>
+                            <group>
+                                <field name="service_date"/>
+                                <field name="doctor_id"/>
+                                <field name="technician"/>
+                                <field name="cost"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="result" placeholder="Kết quả"/>
+                        </group>
+                        <group>
+                            <field name="interpretation" placeholder="Nhận định"/>
+                        </group>
+                        <group>
+                            <field name="recommendation" placeholder="Khuyến nghị"/>
+                        </group>
+                        <group>
+                            <field name="insurance_coverage"/>
+                        </group>
+                        <field name="notes" placeholder="Ghi chú"/>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search view for medical services -->
+        <record id="view_medical_service_search" model="ir.ui.view">
+            <field name="name">hospital.medical_service.search</field>
+            <field name="model">hospital.medical_service</field>
+            <field name="arch" type="xml">
+                <search string="Tìm kiếm dịch vụ kỹ thuật">
+                    <field name="service_name"/>
+                    <field name="patient_id"/>
+                    <field name="doctor_id"/>
+                    <field name="service_type"/>
+                    <separator/>
+                    <filter string="Đã chỉ định" name="ordered" domain="[('state','=','ordered')]"/>
+                    <filter string="Đang thực hiện" name="in_progress" domain="[('state','=','in_progress')]"/>
+                    <filter string="Hoàn thành" name="completed" domain="[('state','=','completed')]"/>
+                    <filter string="Hủy" name="cancelled" domain="[('state','=','cancelled')]"/>
+                    <group expand="0" string="Nhóm theo">
+                        <filter string="Trạng thái" name="group_state" context="{'group_by':'state'}"/>
+                        <filter string="Bệnh nhân" name="group_patient" context="{'group_by':'patient_id'}"/>
+                        <filter string="Loại dịch vụ" name="group_type" context="{'group_by':'service_type'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action for medical services -->
+        <record id="action_medical_service" model="ir.actions.act_window">
+            <field name="name">Dịch vụ kỹ thuật</field>
+            <field name="res_model">hospital.medical_service</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_medical_service_search"/>
+            <field name="context">{}</field>
+        </record>
+
+    </data>
+</odoo>
+

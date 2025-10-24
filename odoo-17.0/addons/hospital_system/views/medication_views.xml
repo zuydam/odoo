@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Tree view for medications -->
+        <record id="view_medication_tree" model="ir.ui.view">
+            <field name="name">hospital.medication.tree</field>
+            <field name="model">hospital.medication</field>
+            <field name="arch" type="xml">
+                <tree string="Danh sách thuốc" decoration-info="state=='prescribed'" decoration-warning="state=='dispensed'" decoration-success="state=='administered'" decoration-muted="state=='cancelled'">
+                    <field name="medication_id"/>
+                    <field name="drug_name"/>
+                    <field name="patient_id"/>
+                    <field name="dosage"/>
+                    <field name="quantity"/>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                    <field name="state" widget="badge"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form view for medications -->
+        <record id="view_medication_form" model="ir.ui.view">
+            <field name="name">hospital.medication.form</field>
+            <field name="model">hospital.medication</field>
+            <field name="arch" type="xml">
+                <form string="Thuốc đã sử dụng">
+                    <header>
+                        <button name="action_dispense" string="Cấp phát" type="object" class="btn-primary" invisible="state != 'prescribed'"/>
+                        <button name="action_administer" string="Sử dụng" type="object" class="btn-primary" invisible="state != 'dispensed'"/>
+                        <button name="action_complete" string="Hoàn thành" type="object" class="btn-success" invisible="state != 'administered'"/>
+                        <button name="action_cancel" string="Hủy" type="object" class="btn-secondary" invisible="state in ['completed', 'cancelled']"/>
+                        <field name="state" widget="statusbar" statusbar_visible="prescribed,dispensed,administered,completed"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="drug_name" placeholder="Nhập tên thuốc"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="medication_id"/>
+                                <field name="patient_id"/>
+                                <field name="drug_name"/>
+                                <field name="generic_name"/>
+                            </group>
+                            <group>
+                                <field name="dosage"/>
+                                <field name="unit"/>
+                                <field name="quantity"/>
+                                <field name="route"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="frequency"/>
+                                <field name="duration"/>
+                                <field name="start_date"/>
+                                <field name="end_date"/>
+                            </group>
+                            <group>
+                                <field name="insurance_coverage"/>
+                                <field name="effectiveness"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="side_effects" placeholder="Tác dụng phụ"/>
+                        </group>
+                        <field name="notes" placeholder="Ghi chú"/>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search view for medications -->
+        <record id="view_medication_search" model="ir.ui.view">
+            <field name="name">hospital.medication.search</field>
+            <field name="model">hospital.medication</field>
+            <field name="arch" type="xml">
+                <search string="Tìm kiếm thuốc">
+                    <field name="drug_name"/>
+                    <field name="patient_id"/>
+                    <field name="generic_name"/>
+                    <separator/>
+                    <filter string="Đã kê đơn" name="prescribed" domain="[('state','=','prescribed')]"/>
+                    <filter string="Đã cấp phát" name="dispensed" domain="[('state','=','dispensed')]"/>
+                    <filter string="Đã sử dụng" name="administered" domain="[('state','=','administered')]"/>
+                    <filter string="Hoàn thành" name="completed" domain="[('state','=','completed')]"/>
+                    <filter string="Hủy" name="cancelled" domain="[('state','=','cancelled')]"/>
+                    <group expand="0" string="Nhóm theo">
+                        <filter string="Trạng thái" name="group_state" context="{'group_by':'state'}"/>
+                        <filter string="Bệnh nhân" name="group_patient" context="{'group_by':'patient_id'}"/>
+                        <filter string="Đường dùng" name="group_route" context="{'group_by':'route'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action for medications -->
+        <record id="action_medication" model="ir.actions.act_window">
+            <field name="name">Thuốc đã sử dụng</field>
+            <field name="res_model">hospital.medication</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_medication_search"/>
+            <field name="context">{}</field>
+        </record>
+
+    </data>
+</odoo>
+

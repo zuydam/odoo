@@ -1,0 +1,56 @@
+<odoo>
+    <!-- Tree View -->
+    <record id="view_superhuman_tree_new" model="ir.ui.view">
+        <field name="name">superhuman.tree.new</field>
+        <field name="model">human.model</field>
+        <field name="arch" type="xml">
+            <tree string="Danh sách Người Cao Cấp">
+                <field name="name"/>
+                <field name="age"/>
+                <field name="gender"/>
+                <field name="super_power"/>
+                <field name="skill"/>
+                <field name="phone"/>
+                <field name="email"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_superhuman_form_new" model="ir.ui.view">
+        <field name="name">superhuman.form.new</field>
+        <field name="model">human.model</field>
+        <field name="arch" type="xml">
+            <form string="Người Cao Cấp">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="age"/>
+                        <field name="gender"/>
+                        <field name="phone"/>
+                        <field name="email"/>
+                    </group>
+                    <group string="Địa chỉ">
+                        <field name="address"/>
+                    </group>
+                    <group string="Thông tin đặc biệt">
+                        <field name="super_power"/>
+                        <field name="skill"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action & Menu -->
+    <record id="action_superhuman_final" model="ir.actions.act_window">
+        <field name="name">Người Cao Cấp</field>
+        <field name="res_model">human.model</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_superhuman_tree_new"/>
+    </record>
+
+    <menuitem id="menu_superhuman_sub" name="Người Cao Cấp"
+              parent="menu_human_root"
+              action="action_superhuman_final" sequence="2"/>
+</odoo>

@@ -1,0 +1,48 @@
+<odoo>
+    <record id = "view_human_tree" model="ir.ui.view">
+        <field name="name">human.model.tree</field>
+        <field name="model">human.model</field>
+        <field name="arch" type = "xml">
+            <tree string="Danh sách người">
+                <field name="name"/>
+                <field name="age"/>
+                <field name="gender"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="address"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- from view-->
+    <record id = "view_human_form" model="ir.ui.view">
+        <field name="name">human.model.form</field>
+        <field name="model">human.model</field>
+        <field name="arch" type = "xml">
+            <form string="Thông tin người">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="age"/>
+                        <field name="gender"/>
+                        <field name="phone"/>
+                        <field name="email"/>
+                    </group>
+                    <group string="Địa chỉ">
+                        <field name="address"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action & Menu -->
+    <record id="action_human" model="ir.actions.act_window">
+        <field name="name">Người</field>
+        <field name="res_model">human.model</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_human_root" name="Quản lý Người" sequence="10"/>
+    <menuitem id="menu_human_sub" name="Danh sách Người" parent="menu_human_root" action="action_human" sequence="1"/>
+</odoo>

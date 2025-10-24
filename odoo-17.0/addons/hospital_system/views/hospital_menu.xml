@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Main menu -->
+        <menuitem id="menu_hospital_main" name="Bệnh viện" sequence="10" web_icon="hospital_system,static/description/icon.png"/>
+
+        <!-- Patient menu -->
+        <menuitem id="menu_patient" name="Bệnh nhân" parent="menu_hospital_main" sequence="10"/>
+        <menuitem id="menu_patient_action" name="Danh sách bệnh nhân" parent="menu_patient" action="action_patient" sequence="10"/>
+
+        <!-- Doctor menu -->
+        <menuitem id="menu_doctor" name="Bác sĩ" parent="menu_hospital_main" sequence="20"/>
+        <menuitem id="menu_doctor_action" name="Danh sách bác sĩ" parent="menu_doctor" action="action_doctor" sequence="10"/>
+
+        <!-- Appointment menu -->
+        <menuitem id="menu_appointment" name="Lịch hẹn" parent="menu_hospital_main" sequence="30"/>
+        <menuitem id="menu_appointment_action" name="Danh sách lịch hẹn" parent="menu_appointment" action="action_appointment" sequence="10"/>
+        <menuitem id="menu_appointment_calendar" name="Lịch hẹn" parent="menu_appointment" action="action_appointment" sequence="20"/>
+
+        <!-- Surgery menu -->
+        <menuitem id="menu_surgery" name="Phẫu thuật/Thủ thuật" parent="menu_hospital_main" sequence="40"/>
+        <menuitem id="menu_surgery_action" name="Danh sách phẫu thuật" parent="menu_surgery" action="action_surgery" sequence="10"/>
+
+        <!-- Medication menu -->
+        <menuitem id="menu_medication" name="Thuốc" parent="menu_hospital_main" sequence="50"/>
+        <menuitem id="menu_medication_action" name="Danh sách thuốc" parent="menu_medication" action="action_medication" sequence="10"/>
+
+        <!-- Medical Service menu -->
+        <menuitem id="menu_medical_service" name="Dịch vụ kỹ thuật" parent="menu_hospital_main" sequence="60"/>
+        <menuitem id="menu_medical_service_action" name="Danh sách dịch vụ" parent="menu_medical_service" action="action_medical_service" sequence="10"/>
+
+        <!-- Configuration menu -->
+        <menuitem id="menu_hospital_config" name="Cấu hình" parent="menu_hospital_main" sequence="100"/>
+    </data>
+</odoo>

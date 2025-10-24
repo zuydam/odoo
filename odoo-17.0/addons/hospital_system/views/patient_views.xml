@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Tree view for patients -->
+        <record id="view_patient_tree" model="ir.ui.view">
+            <field name="name">hospital.patient.tree</field>
+            <field name="model">hospital.patient</field>
+            <field name="arch" type="xml">
+                <tree string="Danh sách bệnh nhân" decoration-info="state=='draft'" decoration-success="state=='admitted'" decoration-warning="state=='in_treatment'" decoration-bf="state=='discharged'" decoration-muted="state=='deceased'">
+                    <field name="patient_id"/>
+                    <field name="name"/>
+                    <field name="age"/>
+                    <field name="gender"/>
+                    <field name="phone"/>
+                    <field name="admission_date"/>
+                    <field name="discharge_date"/>
+                    <field name="state" widget="badge"/>
+                    <field name="appointment_count"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form view for patients -->
+        <record id="view_patient_form" model="ir.ui.view">
+            <field name="name">hospital.patient.form</field>
+            <field name="model">hospital.patient</field>
+            <field name="arch" type="xml">
+                <form string="Thông tin bệnh nhân">
+                    <header>
+                        <button name="action_admit" string="Nhập viện" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                        <button name="action_start_treatment" string="Bắt đầu điều trị" type="object" class="btn-primary" invisible="state != 'admitted'"/>
+                        <button name="action_discharge" string="Xuất viện" type="object" class="btn-success" invisible="state != 'in_treatment'"/>
+                        <button name="action_transfer" string="Chuyển viện" type="object" class="btn-warning" invisible="state not in ['in_treatment']"/>
+                        <button name="action_deceased" string="Tử vong" type="object" class="btn-danger" invisible="state not in ['in_treatment']"/>
+                        <button name="action_draft" string="Đặt lại nháp" type="object" invisible="state not in ['admitted', 'in_treatment', 'discharged', 'transferred', 'deceased']"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,admitted,in_treatment,discharged"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="%(action_appointment)d" type="action" class="oe_stat_button" icon="fa-calendar">
+                                <field name="appointment_count" widget="statinfo" string="Lịch hẹn"/>
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Nhập họ và tên bệnh nhân"/>
+                            </h1>
+                        </div>
+                        
+                        <!-- Thông tin cơ bản -->
+                        <group string="Thông tin cơ bản">
+                            <group>
+                                <field name="patient_id"/>
+                                <field name="date_of_birth"/>
+                                <field name="age"/>
+                                <field name="gender"/>
+                                <field name="blood_group"/>
+                            </group>
+                            <group>
+                                <field name="phone"/>
+                                <field name="email"/>
+                                <field name="emergency_contact"/>
+                                <field name="emergency_phone"/>
+                            </group>
+                        </group>
+
+                        <!-- Thông tin dân cư -->
+                        <group string="Thông tin dân cư">
+                            <group>
+                                <field name="ethnicity"/>
+                                <field name="occupation"/>
+                            </group>
+                            <group>
+                                <field name="personal_id"/>
+                                <field name="insurance_id"/>
+                            </group>
+                        </group>
+
+                        <!-- Thông tin địa chỉ -->
+                        <group string="Thông tin địa chỉ">
+                            <field name="permanent_address" placeholder="Nơi thường trú"/>
+                            <field name="current_address" placeholder="Nơi ở hiện nay"/>
+                        </group>
+
+                        <!-- Thông tin nhập viện, xuất viện -->
+                        <group string="Thông tin nhập viện, xuất viện">
+                            <group>
+                                <field name="admission_date"/>
+                                <field name="discharge_date"/>
+                                <field name="discharge_status"/>
+                                <field name="treatment_result"/>
+                            </group>
+                            <group>
+                                <field name="child_weight"/>
+                                <field name="icu_days"/>
+                                <field name="transferred_from"/>
+                                <field name="transferred_to"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <!-- Chẩn đoán ICD-10 -->
+                            <page string="Chẩn đoán ICD-10">
+                                <group>
+                                    <field name="primary_diagnosis"/>
+                                    <field name="primary_diagnosis_code"/>
+                                </group>
+                                <field name="complications" placeholder="Biến chứng (ICD-10)"/>
+                                <field name="comorbidities" placeholder="Bệnh kèm theo (ICD-10)"/>
+                                <field name="cause_of_death" placeholder="Nguyên nhân tử vong chính"/>
+                            </page>
+
+                            <!-- Tiền sử bệnh -->
+                            <page string="Tiền sử bệnh">
+                                <group>
+                                    <field name="medical_history" placeholder="Tiền sử bệnh"/>
+                                    <field name="allergies" placeholder="Dị ứng"/>
+                                </group>
+                                <group>
+                                    <field name="chronic_diseases" placeholder="Bệnh mạn tính"/>
+                                    <field name="surgical_history" placeholder="Tiền sử phẫu thuật"/>
+                                </group>
+                                <group>
+                                    <field name="obstetric_history" placeholder="Tiền sử sản khoa"/>
+                                    <field name="implanted_devices" placeholder="Thiết bị cấy ghép nhân tạo"/>
+                                </group>
+                            </page>
+
+                            <!-- Tình trạng điều trị -->
+                            <page string="Tình trạng điều trị">
+                                <field name="admission_condition" placeholder="Tình trạng lúc vào viện"/>
+                                <field name="clinical_course" placeholder="Diễn biến lâm sàng trong quá trình điều trị"/>
+                                <field name="discharge_condition" placeholder="Tình trạng khi ra viện"/>
+                            </page>
+
+                            <!-- Kết quả cận lâm sàng -->
+                            <page string="Kết quả cận lâm sàng">
+                                <field name="lab_results" placeholder="Kết quả cận lâm sàng"/>
+                                <field name="clinical_indicators" placeholder="Chỉ số theo dõi có giá trị"/>
+                            </page>
+
+                            <!-- Phương pháp điều trị -->
+                            <page string="Phương pháp điều trị">
+                                <field name="treatment_methods" placeholder="Phương pháp điều trị đã thực hiện"/>
+                                <group>
+                                    <field name="internal_medicine" placeholder="Điều trị nội khoa"/>
+                                    <field name="surgery_treatment" placeholder="Điều trị ngoại khoa"/>
+                                </group>
+                                <group>
+                                    <field name="rehabilitation" placeholder="Phục hồi chức năng"/>
+                                    <field name="traditional_medicine" placeholder="Y học cổ truyền"/>
+                                </group>
+                            </page>
+
+                            <!-- Kế hoạch điều trị tiếp theo -->
+                            <page string="Kế hoạch điều trị tiếp theo">
+                                <field name="follow_up_plan" placeholder="Kế hoạch điều trị tiếp theo"/>
+                                <field name="outpatient_prescription" placeholder="Đơn thuốc ngoại trú"/>
+                                <field name="doctor_advice" placeholder="Lời dặn của bác sĩ"/>
+                                <field name="follow_up_appointment"/>
+                            </page>
+
+                            <!-- Thông tin liên hệ -->
+                            <page string="Thông tin liên hệ">
+                                <group>
+                                    <field name="treating_doctor_contact"/>
+                                    <field name="hospital_contact"/>
+                                </group>
+                            </page>
+
+                            <!-- Phẫu thuật/Thủ thuật -->
+                            <page string="Phẫu thuật/Thủ thuật">
+                                <field name="surgery_procedures">
+                                    <tree>
+                                        <field name="name"/>
+                                        <field name="surgery_date"/>
+                                        <field name="doctor_id"/>
+                                        <field name="icd9_code"/>
+                                        <field name="state"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+                            <!-- Thuốc đã sử dụng -->
+                            <page string="Thuốc đã sử dụng">
+                                <field name="medications">
+                                    <tree>
+                                        <field name="drug_name"/>
+                                        <field name="dosage"/>
+                                        <field name="quantity"/>
+                                        <field name="start_date"/>
+                                        <field name="end_date"/>
+                                        <field name="state"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+                            <!-- Dịch vụ kỹ thuật -->
+                            <page string="Dịch vụ kỹ thuật">
+                                <field name="medical_services">
+                                    <tree>
+                                        <field name="service_name"/>
+                                        <field name="service_type"/>
+                                        <field name="service_date"/>
+                                        <field name="doctor_id"/>
+                                        <field name="state"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+                            <!-- Lịch hẹn -->
+                            <page string="Lịch hẹn">
+                                <field name="appointment_ids" readonly="1">
+                                    <tree>
+                                        <field name="name"/>
+                                        <field name="doctor_id"/>
+                                        <field name="appointment_date"/>
+                                        <field name="reason"/>
+                                        <field name="state"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+                            <!-- Ghi chú -->
+                            <page string="Ghi chú">
+                                <field name="notes" placeholder="Nhập ghi chú"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search view for patients -->
+        <record id="view_patient_search" model="ir.ui.view">
+            <field name="name">hospital.patient.search</field>
+            <field name="model">hospital.patient</field>
+            <field name="arch" type="xml">
+                <search string="Tìm kiếm bệnh nhân">
+                    <field name="name"/>
+                    <field name="patient_id"/>
+                    <field name="phone"/>
+                    <field name="email"/>
+                    <field name="personal_id"/>
+                    <field name="insurance_id"/>
+                    <field name="blood_group"/>
+                    <separator/>
+                    <filter string="Nháp" name="draft" domain="[('state','=','draft')]"/>
+                    <filter string="Đã nhập viện" name="admitted" domain="[('state','=','admitted')]"/>
+                    <filter string="Đang điều trị" name="in_treatment" domain="[('state','=','in_treatment')]"/>
+                    <filter string="Đã xuất viện" name="discharged" domain="[('state','=','discharged')]"/>
+                    <filter string="Chuyển viện" name="transferred" domain="[('state','=','transferred')]"/>
+                    <filter string="Tử vong" name="deceased" domain="[('state','=','deceased')]"/>
+                    <separator/>
+                    <filter string="Nam" name="male" domain="[('gender','=','male')]"/>
+                    <filter string="Nữ" name="female" domain="[('gender','=','female')]"/>
+                    <group expand="0" string="Nhóm theo">
+                        <filter string="Trạng thái" name="group_state" context="{'group_by':'state'}"/>
+                        <filter string="Giới tính" name="group_gender" context="{'group_by':'gender'}"/>
+                        <filter string="Nhóm máu" name="group_blood" context="{'group_by':'blood_group'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action for patients -->
+        <record id="action_patient" model="ir.actions.act_window">
+            <field name="name">Bệnh nhân</field>
+            <field name="res_model">hospital.patient</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_patient_search"/>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Tạo bệnh nhân mới
+                </p>
+                <p>
+                    Quản lý thông tin bệnh nhân trong hệ thống bệnh viện.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

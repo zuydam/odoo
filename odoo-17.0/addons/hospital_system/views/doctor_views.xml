@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Tree view for doctors -->
+        <record id="view_doctor_tree" model="ir.ui.view">
+            <field name="name">hospital.doctor.tree</field>
+            <field name="model">hospital.doctor</field>
+            <field name="arch" type="xml">
+                <tree string="Danh sách bác sĩ" decoration-info="state=='draft'" decoration-success="state=='active'" decoration-muted="state=='inactive'">
+                    <field name="doctor_id"/>
+                    <field name="name"/>
+                    <field name="specialization"/>
+                    <field name="license_number"/>
+                    <field name="experience_years"/>
+                    <field name="consultation_fee"/>
+                    <field name="state" widget="badge"/>
+                    <field name="appointment_count"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form view for doctors -->
+        <record id="view_doctor_form" model="ir.ui.view">
+            <field name="name">hospital.doctor.form</field>
+            <field name="model">hospital.doctor</field>
+            <field name="arch" type="xml">
+                <form string="Thông tin bác sĩ">
+                    <header>
+                        <button name="action_activate" string="Kích hoạt" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                        <button name="action_inactivate" string="Vô hiệu hóa" type="object" class="btn-secondary" invisible="state != 'active'"/>
+                        <button name="action_draft" string="Đặt lại nháp" type="object" invisible="state not in ['active', 'inactive']"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,active,inactive"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="%(action_appointment)d" type="action" class="oe_stat_button" icon="fa-calendar">
+                                <field name="appointment_count" widget="statinfo" string="Lịch hẹn"/>
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Nhập họ và tên bác sĩ"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="doctor_id"/>
+                                <field name="specialization"/>
+                                <field name="license_number"/>
+                                <field name="experience_years"/>
+                            </group>
+                            <group>
+                                <field name="phone"/>
+                                <field name="email"/>
+                                <field name="consultation_fee"/>
+                                <field name="address"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="available_days"/>
+                            </group>
+                            <group>
+                                <field name="working_hours_start"/>
+                                <field name="working_hours_end"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Ghi chú">
+                                <field name="notes" placeholder="Nhập ghi chú"/>
+                            </page>
+                            <page string="Lịch hẹn">
+                                <field name="appointment_ids" readonly="1">
+                                    <tree>
+                                        <field name="name"/>
+                                        <field name="patient_id"/>
+                                        <field name="appointment_date"/>
+                                        <field name="reason"/>
+                                        <field name="state"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search view for doctors -->
+        <record id="view_doctor_search" model="ir.ui.view">
+            <field name="name">hospital.doctor.search</field>
+            <field name="model">hospital.doctor</field>
+            <field name="arch" type="xml">
+                <search string="Tìm kiếm bác sĩ">
+                    <field name="name"/>
+                    <field name="doctor_id"/>
+                    <field name="specialization"/>
+                    <field name="license_number"/>
+                    <separator/>
+                    <filter string="Nháp" name="draft" domain="[('state','=','draft')]"/>
+                    <filter string="Hoạt động" name="active" domain="[('state','=','active')]"/>
+                    <filter string="Không hoạt động" name="inactive" domain="[('state','=','inactive')]"/>
+                    <group expand="0" string="Nhóm theo">
+                        <filter string="Trạng thái" name="group_state" context="{'group_by':'state'}"/>
+                        <filter string="Chuyên khoa" name="group_specialization" context="{'group_by':'specialization'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action for doctors -->
+        <record id="action_doctor" model="ir.actions.act_window">
+            <field name="name">Bác sĩ</field>
+            <field name="res_model">hospital.doctor</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_doctor_search"/>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Tạo bác sĩ mới
+                </p>
+                <p>
+                    Quản lý thông tin bác sĩ trong hệ thống bệnh viện.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

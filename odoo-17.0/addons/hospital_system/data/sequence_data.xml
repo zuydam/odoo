@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Sequence for Patient -->
+        <record id="seq_patient" model="ir.sequence">
+            <field name="name">Patient Sequence</field>
+            <field name="code">hospital.patient</field>
+            <field name="prefix">P</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Sequence for Doctor -->
+        <record id="seq_doctor" model="ir.sequence">
+            <field name="name">Doctor Sequence</field>
+            <field name="code">hospital.doctor</field>
+            <field name="prefix">D</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Sequence for Appointment -->
+        <record id="seq_appointment" model="ir.sequence">
+            <field name="name">Appointment Sequence</field>
+            <field name="code">hospital.appointment</field>
+            <field name="prefix">A</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Sequence for Surgery -->
+        <record id="seq_surgery" model="ir.sequence">
+            <field name="name">Surgery Sequence</field>
+            <field name="code">hospital.surgery</field>
+            <field name="prefix">PT</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Sequence for Medication -->
+        <record id="seq_medication" model="ir.sequence">
+            <field name="name">Medication Sequence</field>
+            <field name="code">hospital.medication</field>
+            <field name="prefix">TH</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Sequence for Medical Service -->
+        <record id="seq_medical_service" model="ir.sequence">
+            <field name="name">Medical Service Sequence</field>
+            <field name="code">hospital.medical_service</field>
+            <field name="prefix">DV</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+    </data>
+</odoo>

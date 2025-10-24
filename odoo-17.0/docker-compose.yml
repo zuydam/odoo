@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  postgres_qlvb_base:
+    container_name: postgres_qlvb_base
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+       - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - qlvb_base
+    restart: unless-stopped
+
+  odoo_qlvb_base:
+    container_name: odoo_qlvb_base
+    image: odoo:17.0
+    depends_on:
+      - postgres_qlvb_base
+    environment:
+      - HOST=postgres_qlvb_base
+      - USER=odoo
+      - PASSWORD=odoo
+      - DATABASE=postgres
+    volumes:
+      - odoo_data:/var/lib/odoo
+      - ./addons:/mnt/extra-addons
+    ports:
+      - "8069:8069"
+    networks:
+      - qlvb_base
+    restart: unless-stopped
+
+networks:
+  qlvb_base:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  odoo_data:

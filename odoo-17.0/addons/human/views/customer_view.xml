@@ -1,0 +1,55 @@
+<odoo>
+    <!-- Tree View -->
+    <record id="view_customer_tree" model="ir.ui.view">
+        <field name="name">customer.model.tree</field>
+        <field name="model">customers.model</field>
+        <field name="arch" type="xml">
+            <tree string="Danh sách Khách hàng">
+                <field name="name"/>
+                <field name="age"/>
+                <field name="gender"/>
+                <field name="customers"/>
+                <field name="loyalty_points"/>
+                <field name="phone"/>
+                <field name="email"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_customer_form" model="ir.ui.view">
+        <field name="name">customer.model.form</field>
+        <field name="model">customers.model</field>
+        <field name="arch" type="xml">
+            <form string="Khách hàng">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="age"/>
+                        <field name="gender"/>
+                        <field name="phone"/>
+                        <field name="email"/>
+                    </group>
+                    <group string="Thông tin khách hàng">
+                        <field name="customers"/>
+                        <field name="loyalty_points"/>
+                    </group>
+                    <group string="Địa chỉ">
+                        <field name="address"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action & Menu -->
+    <record id="action_customer" model="ir.actions.act_window">
+        <field name="name">Khách hàng</field>
+        <field name="res_model">customers.model</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_customer_sub" name="Khách hàng"
+              parent="menu_human_root"
+              action="action_customer" sequence="3"/>
+</odoo>
