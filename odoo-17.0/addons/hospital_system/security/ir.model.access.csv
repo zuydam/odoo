@@ -5,3 +5,4 @@ access_hospital_appointment,access_hospital_appointment,model_hospital_appointme
 access_hospital_surgery,access_hospital_surgery,model_hospital_surgery,base.group_user,1,1,1,1
 access_hospital_medication,access_hospital_medication,model_hospital_medication,base.group_user,1,1,1,1
 access_hospital_medical_service,access_hospital_medical_service,model_hospital_medical_service,base.group_user,1,1,1,1
+access_hospital_dashboard,access_hospital_dashboard,model_hospital_dashboard,base.group_user,1,0,1,0

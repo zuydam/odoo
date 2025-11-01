@@ -6,14 +6,14 @@
             <field name="name">hospital.doctor.tree</field>
             <field name="model">hospital.doctor</field>
             <field name="arch" type="xml">
-                <tree string="Danh sách bác sĩ" decoration-info="state=='draft'" decoration-success="state=='active'" decoration-muted="state=='inactive'">
+                <tree string="Danh sách bác sĩ" decoration-info="state=='draft'" decoration-success="state=='active'" decoration-muted="state=='inactive'" class="hospital-table">
                     <field name="doctor_id"/>
                     <field name="name"/>
                     <field name="specialization"/>
                     <field name="license_number"/>
                     <field name="experience_years"/>
                     <field name="consultation_fee"/>
-                    <field name="state" widget="badge"/>
+                    <field name="state" widget="badge" class="hospital-status"/>
                     <field name="appointment_count"/>
                 </tree>
             </field>
@@ -24,11 +24,11 @@
             <field name="name">hospital.doctor.form</field>
             <field name="model">hospital.doctor</field>
             <field name="arch" type="xml">
-                <form string="Thông tin bác sĩ">
+                <form string="Thông tin bác sĩ" class="hospital-form">
                     <header>
-                        <button name="action_activate" string="Kích hoạt" type="object" class="btn-primary" invisible="state != 'draft'"/>
-                        <button name="action_inactivate" string="Vô hiệu hóa" type="object" class="btn-secondary" invisible="state != 'active'"/>
-                        <button name="action_draft" string="Đặt lại nháp" type="object" invisible="state not in ['active', 'inactive']"/>
+                        <button name="action_activate" string="Kích hoạt" type="object" class="hospital-btn btn-primary" invisible="state != 'draft'"/>
+                        <button name="action_inactivate" string="Vô hiệu hóa" type="object" class="hospital-btn btn-secondary" invisible="state != 'active'"/>
+                        <button name="action_draft" string="Đặt lại nháp" type="object" class="hospital-btn btn-warning" invisible="state not in ['active', 'inactive']"/>
                         <field name="state" widget="statusbar" statusbar_visible="draft,active,inactive"/>
                     </header>
                     <sheet>

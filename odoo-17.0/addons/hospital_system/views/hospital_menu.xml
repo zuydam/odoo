@@ -3,7 +3,7 @@
     <data>
         <!-- Main menu -->
         <menuitem id="menu_hospital_main" name="Bệnh viện" sequence="10" web_icon="hospital_system,static/description/icon.png"/>
-
+        
         <!-- Patient menu -->
         <menuitem id="menu_patient" name="Bệnh nhân" parent="menu_hospital_main" sequence="10"/>
         <menuitem id="menu_patient_action" name="Danh sách bệnh nhân" parent="menu_patient" action="action_patient" sequence="10"/>
@@ -19,7 +19,7 @@
 
         <!-- Surgery menu -->
         <menuitem id="menu_surgery" name="Phẫu thuật/Thủ thuật" parent="menu_hospital_main" sequence="40"/>
-        <menuitem id="menu_surgery_action" name="Danh sách phẫu thuật" parent="menu_surgery" action="action_surgery" sequence="10"/>
+        <menuitem id="menu_surgery_action" name="Danh sách phẫu thuật" parent="menu_surgery" action="action_hospital_surgery" sequence="10"/>
 
         <!-- Medication menu -->
         <menuitem id="menu_medication" name="Thuốc" parent="menu_hospital_main" sequence="50"/>
@@ -28,6 +28,13 @@
         <!-- Medical Service menu -->
         <menuitem id="menu_medical_service" name="Dịch vụ kỹ thuật" parent="menu_hospital_main" sequence="60"/>
         <menuitem id="menu_medical_service_action" name="Danh sách dịch vụ" parent="menu_medical_service" action="action_medical_service" sequence="10"/>
+
+        <!-- Dashboard menu - sử dụng server action -->
+        <menuitem id="menu_hospital_dashboard_backend"
+                  name="Bảng điều khiển"
+                  parent="menu_hospital_main"
+                  action="action_hospital_dashboard_server"
+                  sequence="1"/>
 
         <!-- Configuration menu -->
         <menuitem id="menu_hospital_config" name="Cấu hình" parent="menu_hospital_main" sequence="100"/>

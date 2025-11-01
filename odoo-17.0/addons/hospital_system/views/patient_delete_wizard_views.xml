@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Wizard form view -->
+        <record id="view_patient_delete_wizard_form" model="ir.ui.view">
+            <field name="name">hospital.patient.delete.wizard.form</field>
+            <field name="model">hospital.patient.delete.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Xác nhận xóa bệnh nhân" class="hospital-form">
+                    <div class="alert alert-danger" role="alert">
+                        <h4 class="alert-heading">Cảnh báo!</h4>
+                        <p>Bạn đang thực hiện xóa bệnh nhân: <strong><field name="patient_id" readonly="1"/></strong></p>
+                        <hr/>
+                        <p class="mb-0">Hành động này không thể hoàn tác. Vui lòng xác nhận trước khi tiếp tục.</p>
+                    </div>
+                    
+                    <group>
+                        <field name="patient_id" invisible="1"/>
+                        <field name="reason" placeholder="Nhập lý do xóa bệnh nhân..." required="1"/>
+                        <field name="confirm_delete" widget="boolean_toggle"/>
+                    </group>
+                    
+                    <footer>
+                        <button name="action_delete_patient" string="Xóa bệnh nhân" type="object" class="hospital-btn btn-danger" confirm="Bạn có chắc chắn muốn xóa bệnh nhân này?"/>
+                        <button string="Hủy" class="hospital-btn btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Wizard action -->
+        <record id="action_patient_delete_wizard" model="ir.actions.act_window">
+            <field name="name">Xóa bệnh nhân</field>
+            <field name="res_model">hospital.patient.delete.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

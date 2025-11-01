@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Surgery Tree View -->
+        <record id="view_hospital_surgery_tree" model="ir.ui.view">
+            <field name="name">hospital.surgery.tree</field>
+            <field name="model">hospital.surgery</field>
+            <field name="arch" type="xml">
+                <tree string="Phẫu thuật/Thủ thuật" decoration-info="state=='planned'" decoration-success="state=='completed'" decoration-warning="state=='in_progress'" decoration-danger="state=='cancelled'">
+                    <field name="surgery_id"/>
+                    <field name="name"/>
+                    <field name="patient_id"/>
+                    <field name="doctor_id"/>
+                    <field name="surgery_date"/>
+                    <field name="surgery_type"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Surgery Form View -->
+        <record id="view_hospital_surgery_form" model="ir.ui.view">
+            <field name="name">hospital.surgery.form</field>
+            <field name="model">hospital.surgery</field>
+            <field name="arch" type="xml">
+                <form string="Phẫu thuật/Thủ thuật">
+                    <header>
+                        <button name="action_start" string="Bắt đầu" type="object" class="btn-primary" invisible="state != 'planned'"/>
+                        <button name="action_complete" string="Hoàn thành" type="object" class="btn-success" invisible="state != 'in_progress'"/>
+                        <button name="action_cancel" string="Hủy" type="object" class="btn-secondary" invisible="state in ['completed', 'cancelled']"/>
+                        <field name="state" widget="statusbar" statusbar_visible="planned,in_progress,completed"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Tên phẫu thuật/thủ thuật"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="surgery_id"/>
+                                <field name="patient_id"/>
+                                <field name="doctor_id"/>
+                                <field name="surgery_date"/>
+                            </group>
+                            <group>
+                                <field name="surgery_type"/>
+                                <field name="surgery_duration"/>
+                                <field name="anesthesia_type"/>
+                                <field name="insurance_coverage"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="icd9_code"/>
+                        </group>
+                        <group>
+                            <field name="complications" placeholder="Mô tả biến chứng nếu có"/>
+                        </group>
+                        <group>
+                            <field name="notes" placeholder="Ghi chú bổ sung"/>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Surgery Search View -->
+        <record id="view_hospital_surgery_search" model="ir.ui.view">
+            <field name="name">hospital.surgery.search</field>
+            <field name="model">hospital.surgery</field>
+            <field name="arch" type="xml">
+                <search string="Tìm kiếm phẫu thuật">
+                    <field name="name"/>
+                    <field name="surgery_id"/>
+                    <field name="patient_id"/>
+                    <field name="doctor_id"/>
+                    <field name="icd9_code"/>
+                    <filter string="Dự kiến" name="planned" domain="[('state', '=', 'planned')]"/>
+                    <filter string="Đang thực hiện" name="in_progress" domain="[('state', '=', 'in_progress')]"/>
+                    <filter string="Hoàn thành" name="completed" domain="[('state', '=', 'completed')]"/>
+                    <filter string="Hủy" name="cancelled" domain="[('state', '=', 'cancelled')]"/>
+                    <separator/>
+                    <filter string="Phẫu thuật" name="surgery" domain="[('surgery_type', '=', 'surgery')]"/>
+                    <filter string="Thủ thuật" name="procedure" domain="[('surgery_type', '=', 'procedure')]"/>
+                    <filter string="Nội soi" name="endoscopy" domain="[('surgery_type', '=', 'endoscopy')]"/>
+                    <filter string="Can thiệp" name="intervention" domain="[('surgery_type', '=', 'intervention')]"/>
+                    <separator/>
+                    <filter string="BHYT chi trả" name="covered" domain="[('insurance_coverage', '=', 'covered')]"/>
+                    <filter string="Tự chi trả" name="self_paid" domain="[('insurance_coverage', '=', 'self_paid')]"/>
+                    <group expand="0" string="Nhóm theo">
+                        <filter string="Bác sĩ" name="group_doctor" context="{'group_by': 'doctor_id'}"/>
+                        <filter string="Bệnh nhân" name="group_patient" context="{'group_by': 'patient_id'}"/>
+                        <filter string="Loại" name="group_type" context="{'group_by': 'surgery_type'}"/>
+                        <filter string="Trạng thái" name="group_state" context="{'group_by': 'state'}"/>
+                        <filter string="Ngày" name="group_date" context="{'group_by': 'surgery_date:day'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Surgery Action -->
+        <record id="action_hospital_surgery" model="ir.actions.act_window">
+            <field name="name">Phẫu thuật/Thủ thuật</field>
+            <field name="res_model">hospital.surgery</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_hospital_surgery_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Tạo phẫu thuật/thủ thuật mới
+                </p>
+                <p>
+                    Quản lý các ca phẫu thuật và thủ thuật y tế trong bệnh viện.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

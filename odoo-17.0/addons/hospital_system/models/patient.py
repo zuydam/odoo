@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api, _
+from odoo.exceptions import UserError
 
 
 class HospitalPatient(models.Model):
@@ -171,3 +172,31 @@ class HospitalPatient(models.Model):
 
     def action_draft(self):
         self.state = 'draft'
+
+    def action_delete(self):
+        """Xóa bệnh nhân với xác nhận"""
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Xác nhận xóa bệnh nhân',
+            'res_model': 'hospital.patient.delete.wizard',
+            'view_mode': 'form',
+            'target': 'new',
+            'context': {'default_patient_id': self.id}
+        }
+
+    def unlink(self):
+        """Override unlink để kiểm tra quyền xóa"""
+        for record in self:
+            if record.state in ['admitted', 'in_treatment']:
+                raise UserError(_('Không thể xóa bệnh nhân đang trong quá trình điều trị!'))
+        return super(HospitalPatient, self).unlink()
+
+    def action_archive(self):
+        """Lưu trữ bệnh nhân thay vì xóa"""
+        self.active = False
+        return True
+
+    def action_unarchive(self):
+        """Khôi phục bệnh nhân từ lưu trữ"""
+        self.active = True
+        return True

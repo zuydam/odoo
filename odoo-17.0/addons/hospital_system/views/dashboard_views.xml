@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Kanban view for Hospital Dashboard -->
+        <record id="view_hospital_dashboard_kanban" model="ir.ui.view">
+            <field name="name">hospital.dashboard.kanban</field>
+            <field name="model">hospital.dashboard</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_dashboard">
+                    <field name="id"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="container-fluid p-4">
+                                <!-- Dashboard Header -->
+                                <div class="hospital-dashboard-header fade-in">
+                                    <h1 class="hospital-title">
+                                        <i class="fa fa-hospital-o mr-2"></i>
+                                        Bảng điều khiển Bệnh viện
+                                    </h1>
+                                    <p class="hospital-subtitle">Tổng quan hệ thống quản lý bệnh viện</p>
+                                </div>
+
+                                <!-- Statistics Cards Row 1 -->
+                                <div class="row mb-4">
+                                    <!-- Total Patients Card -->
+                                    <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+                                        <div class="hospital-card hospital-card-primary fade-in">
+                                            <div class="hospital-card-body">
+                                                <div class="hospital-card-icon">
+                                                    <i class="fa fa-users"></i>
+                                                </div>
+                                                <div class="hospital-card-content">
+                                                    <h3 class="hospital-card-number">
+                                                        <t t-esc="record.total_patients.value"/>
+                                                    </h3>
+                                                    <p class="hospital-card-text">Tổng số bệnh nhân</p>
+                                                </div>
+                                            </div>
+                                            <div class="hospital-card-footer">
+                                                <a href="#" class="hospital-card-link">
+                                                    Xem chi tiết <i class="fa fa-arrow-right ml-1"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Admitted Patients Card -->
+                                    <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+                                        <div class="hospital-card hospital-card-info fade-in">
+                                            <div class="hospital-card-body">
+                                                <div class="hospital-card-icon">
+                                                    <i class="fa fa-bed"></i>
+                                                </div>
+                                                <div class="hospital-card-content">
+                                                    <h3 class="hospital-card-number">
+                                                        <t t-esc="record.admitted_patients.value"/>
+                                                    </h3>
+                                                    <p class="hospital-card-text">Bệnh nhân nội trú</p>
+                                                </div>
+                                            </div>
+                                            <div class="hospital-card-footer">
+                                                <a href="#" class="hospital-card-link">
+                                                    Xem chi tiết <i class="fa fa-arrow-right ml-1"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- In Treatment Card -->
+                                    <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+                                        <div class="hospital-card hospital-card-warning fade-in">
+                                            <div class="hospital-card-body">
+                                                <div class="hospital-card-icon">
+                                                    <i class="fa fa-heartbeat"></i>
+                                                </div>
+                                                <div class="hospital-card-content">
+                                                    <h3 class="hospital-card-number">
+                                                        <t t-esc="record.in_treatment_patients.value"/>
+                                                    </h3>
+                                                    <p class="hospital-card-text">Đang điều trị</p>
+                                                </div>
+                                            </div>
+                                            <div class="hospital-card-footer">
+                                                <a href="#" class="hospital-card-link">
+                                                    Xem chi tiết <i class="fa fa-arrow-right ml-1"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Discharged Patients Card -->
+                                    <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+                                        <div class="hospital-card hospital-card-success fade-in">
+                                            <div class="hospital-card-body">
+                                                <div class="hospital-card-icon">
+                                                    <i class="fa fa-check-circle"></i>
+                                                </div>
+                                                <div class="hospital-card-content">
+                                                    <h3 class="hospital-card-number">
+                                                        <t t-esc="record.discharged_patients.value"/>
+                                                    </h3>
+                                                    <p class="hospital-card-text">Đã xuất viện</p>
+                                                </div>
+                                            </div>
+                                            <div class="hospital-card-footer">
+                                                <a href="#" class="hospital-card-link">
+                                                    Xem chi tiết <i class="fa fa-arrow-right ml-1"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Statistics Cards Row 2 -->
+                                <div class="row mb-4">
+                                    <!-- Total Doctors Card -->
+                                    <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+                                        <div class="hospital-card hospital-card-secondary fade-in">
+                                            <div class="hospital-card-body">
+                                                <div class="hospital-card-icon">
+                                                    <i class="fa fa-user-md"></i>
+                                                </div>
+                                                <div class="hospital-card-content">
+                                                    <h3 class="hospital-card-number">
+                                                        <t t-esc="record.total_doctors.value"/>
+                                                    </h3>
+                                                    <p class="hospital-card-text">Tổng số bác sĩ</p>
+                                                </div>
+                                            </div>
+                                            <div class="hospital-card-footer">
+                                                <a href="#" class="hospital-card-link">
+                                                    Xem chi tiết <i class="fa fa-arrow-right ml-1"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Total Appointments Card -->
+                                    <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+                                        <div class="hospital-card hospital-card-primary fade-in">
+                                            <div class="hospital-card-body">
+                                                <div class="hospital-card-icon">
+                                                    <i class="fa fa-calendar"></i>
+                                                </div>
+                                                <div class="hospital-card-content">
+                                                    <h3 class="hospital-card-number">
+                                                        <t t-esc="record.total_appointments.value"/>
+                                                    </h3>
+                                                    <p class="hospital-card-text">Tổng số lịch hẹn</p>
+                                                </div>
+                                            </div>
+                                            <div class="hospital-card-footer">
+                                                <a href="#" class="hospital-card-link">
+                                                    Xem chi tiết <i class="fa fa-arrow-right ml-1"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Today Appointments Card -->
+                                    <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+                                        <div class="hospital-card hospital-card-warning fade-in">
+                                            <div class="hospital-card-body">
+                                                <div class="hospital-card-icon">
+                                                    <i class="fa fa-calendar-check-o"></i>
+                                                </div>
+                                                <div class="hospital-card-content">
+                                                    <h3 class="hospital-card-number">
+                                                        <t t-esc="record.today_appointments.value"/>
+                                                    </h3>
+                                                    <p class="hospital-card-text">Lịch hẹn hôm nay</p>
+                                                </div>
+                                            </div>
+                                            <div class="hospital-card-footer">
+                                                <a href="#" class="hospital-card-link">
+                                                    Xem chi tiết <i class="fa fa-arrow-right ml-1"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Medications Card -->
+                                    <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+                                        <div class="hospital-card hospital-card-success fade-in">
+                                            <div class="hospital-card-body">
+                                                <div class="hospital-card-icon">
+                                                    <i class="fa fa-medkit"></i>
+                                                </div>
+                                                <div class="hospital-card-content">
+                                                    <h3 class="hospital-card-number">
+                                                        <t t-esc="record.total_medications.value"/>
+                                                    </h3>
+                                                    <p class="hospital-card-text">Tổng số loại thuốc</p>
+                                                </div>
+                                            </div>
+                                            <div class="hospital-card-footer">
+                                                <a href="#" class="hospital-card-link">
+                                                    Xem chi tiết <i class="fa fa-arrow-right ml-1"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Statistics Cards Row 3 -->
+                                <div class="row mb-4">
+                                    <!-- Total Services Card -->
+                                    <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+                                        <div class="hospital-card hospital-card-info fade-in">
+                                            <div class="hospital-card-body">
+                                                <div class="hospital-card-icon">
+                                                    <i class="fa fa-cogs"></i>
+                                                </div>
+                                                <div class="hospital-card-content">
+                                                    <h3 class="hospital-card-number">
+                                                        <t t-esc="record.total_services.value"/>
+                                                    </h3>
+                                                    <p class="hospital-card-text">Tổng số dịch vụ</p>
+                                                </div>
+                                            </div>
+                                            <div class="hospital-card-footer">
+                                                <a href="#" class="hospital-card-link">
+                                                    Xem chi tiết <i class="fa fa-arrow-right ml-1"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- Form view for Dashboard -->
+        <record id="view_hospital_dashboard_form" model="ir.ui.view">
+            <field name="name">hospital.dashboard.form</field>
+            <field name="model">hospital.dashboard</field>
+            <field name="arch" type="xml">
+                <form string="Bảng điều khiển Bệnh viện" class="hospital-form">
+                    <sheet>
+                        <div class="container-fluid p-4">
+                            <!-- Dashboard Header -->
+                            <div class="hospital-dashboard-header fade-in">
+                                <h1 class="hospital-title">
+                                    <i class="fa fa-hospital-o mr-2"></i>
+                                    Bảng điều khiển Bệnh viện
+                                </h1>
+                                <p class="hospital-subtitle">Tổng quan hệ thống quản lý bệnh viện</p>
+                            </div>
+
+                            <!-- Statistics Cards Row 1 -->
+                            <div class="row mb-4">
+                                <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+                                    <div class="hospital-card hospital-card-primary fade-in">
+                                        <div class="hospital-card-body">
+                                            <div class="hospital-card-icon"><i class="fa fa-users"></i></div>
+                                            <div class="hospital-card-content">
+                                                <h3 class="hospital-card-number"><field name="total_patients"/></h3>
+                                                <p class="hospital-card-text">Tổng số bệnh nhân</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+                                    <div class="hospital-card hospital-card-info fade-in">
+                                        <div class="hospital-card-body">
+                                            <div class="hospital-card-icon"><i class="fa fa-bed"></i></div>
+                                            <div class="hospital-card-content">
+                                                <h3 class="hospital-card-number"><field name="admitted_patients"/></h3>
+                                                <p class="hospital-card-text">Bệnh nhân nội trú</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+                                    <div class="hospital-card hospital-card-warning fade-in">
+                                        <div class="hospital-card-body">
+                                            <div class="hospital-card-icon"><i class="fa fa-heartbeat"></i></div>
+                                            <div class="hospital-card-content">
+                                                <h3 class="hospital-card-number"><field name="in_treatment_patients"/></h3>
+                                                <p class="hospital-card-text">Đang điều trị</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+                                    <div class="hospital-card hospital-card-success fade-in">
+                                        <div class="hospital-card-body">
+                                            <div class="hospital-card-icon"><i class="fa fa-check-circle"></i></div>
+                                            <div class="hospital-card-content">
+                                                <h3 class="hospital-card-number"><field name="discharged_patients"/></h3>
+                                                <p class="hospital-card-text">Đã xuất viện</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Statistics Cards Row 2 -->
+                            <div class="row mb-4">
+                                <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+                                    <div class="hospital-card hospital-card-secondary fade-in">
+                                        <div class="hospital-card-body">
+                                            <div class="hospital-card-icon"><i class="fa fa-user-md"></i></div>
+                                            <div class="hospital-card-content">
+                                                <h3 class="hospital-card-number"><field name="total_doctors"/></h3>
+                                                <p class="hospital-card-text">Tổng số bác sĩ</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+                                    <div class="hospital-card hospital-card-primary fade-in">
+                                        <div class="hospital-card-body">
+                                            <div class="hospital-card-icon"><i class="fa fa-calendar"></i></div>
+                                            <div class="hospital-card-content">
+                                                <h3 class="hospital-card-number"><field name="total_appointments"/></h3>
+                                                <p class="hospital-card-text">Tổng số lịch hẹn</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+                                    <div class="hospital-card hospital-card-warning fade-in">
+                                        <div class="hospital-card-body">
+                                            <div class="hospital-card-icon"><i class="fa fa-calendar-check-o"></i></div>
+                                            <div class="hospital-card-content">
+                                                <h3 class="hospital-card-number"><field name="today_appointments"/></h3>
+                                                <p class="hospital-card-text">Lịch hẹn hôm nay</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+                                    <div class="hospital-card hospital-card-success fade-in">
+                                        <div class="hospital-card-body">
+                                            <div class="hospital-card-icon"><i class="fa fa-medkit"></i></div>
+                                            <div class="hospital-card-content">
+                                                <h3 class="hospital-card-number"><field name="total_medications"/></h3>
+                                                <p class="hospital-card-text">Tổng số loại thuốc</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Statistics Cards Row 3 -->
+                            <div class="row mb-4">
+                                <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+                                    <div class="hospital-card hospital-card-info fade-in">
+                                        <div class="hospital-card-body">
+                                            <div class="hospital-card-icon"><i class="fa fa-cogs"></i></div>
+                                            <div class="hospital-card-content">
+                                                <h3 class="hospital-card-number"><field name="total_services"/></h3>
+                                                <p class="hospital-card-text">Tổng số dịch vụ</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Server Action để tự động tạo dashboard -->
+        <record id="action_hospital_dashboard_server" model="ir.actions.server">
+            <field name="name">Bảng điều khiển</field>
+            <field name="model_id" ref="base.model_ir_actions_server"/>
+            <field name="state">code</field>
+            <field name="code">
+dashboard_model = env['hospital.dashboard']
+dashboard = dashboard_model.search([], limit=1)
+if not dashboard:
+    dashboard = dashboard_model.create({'name': 'Dashboard'})
+else:
+    dashboard = dashboard[0] if dashboard else dashboard
+action = {
+    'type': 'ir.actions.act_window',
+    'name': 'Bảng điều khiển',
+    'res_model': 'hospital.dashboard',
+    'res_id': dashboard.id,
+    'view_mode': 'form',
+    'target': 'current',
+}
+            </field>
+        </record>
+        
+        
+
+    </data>
+</odoo>

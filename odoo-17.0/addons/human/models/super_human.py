@@ -1,5 +1,6 @@
 from odoo import models, fields
 class SuperHuman(models.Model):
+    _name='super.human.model'
     _inherit = 'human.model'
     _description = 'Super Human Model'
 

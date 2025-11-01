@@ -6,7 +6,7 @@
             <field name="name">hospital.patient.tree</field>
             <field name="model">hospital.patient</field>
             <field name="arch" type="xml">
-                <tree string="Danh sách bệnh nhân" decoration-info="state=='draft'" decoration-success="state=='admitted'" decoration-warning="state=='in_treatment'" decoration-bf="state=='discharged'" decoration-muted="state=='deceased'">
+                <tree string="Danh sách bệnh nhân" decoration-info="state=='draft'" decoration-success="state=='admitted'" decoration-warning="state=='in_treatment'" decoration-bf="state=='discharged'" decoration-muted="state=='deceased'" class="hospital-table">
                     <field name="patient_id"/>
                     <field name="name"/>
                     <field name="age"/>
@@ -14,7 +14,7 @@
                     <field name="phone"/>
                     <field name="admission_date"/>
                     <field name="discharge_date"/>
-                    <field name="state" widget="badge"/>
+                    <field name="state" widget="badge" class="hospital-status"/>
                     <field name="appointment_count"/>
                 </tree>
             </field>
@@ -25,14 +25,15 @@
             <field name="name">hospital.patient.form</field>
             <field name="model">hospital.patient</field>
             <field name="arch" type="xml">
-                <form string="Thông tin bệnh nhân">
+                <form string="Thông tin bệnh nhân" class="hospital-form">
                     <header>
-                        <button name="action_admit" string="Nhập viện" type="object" class="btn-primary" invisible="state != 'draft'"/>
-                        <button name="action_start_treatment" string="Bắt đầu điều trị" type="object" class="btn-primary" invisible="state != 'admitted'"/>
-                        <button name="action_discharge" string="Xuất viện" type="object" class="btn-success" invisible="state != 'in_treatment'"/>
-                        <button name="action_transfer" string="Chuyển viện" type="object" class="btn-warning" invisible="state not in ['in_treatment']"/>
-                        <button name="action_deceased" string="Tử vong" type="object" class="btn-danger" invisible="state not in ['in_treatment']"/>
-                        <button name="action_draft" string="Đặt lại nháp" type="object" invisible="state not in ['admitted', 'in_treatment', 'discharged', 'transferred', 'deceased']"/>
+                        <button name="action_admit" string="Nhập viện" type="object" class="hospital-btn btn-primary" invisible="state != 'draft'"/>
+                        <button name="action_start_treatment" string="Bắt đầu điều trị" type="object" class="hospital-btn btn-primary" invisible="state != 'admitted'"/>
+                        <button name="action_discharge" string="Xuất viện" type="object" class="hospital-btn btn-success" invisible="state != 'in_treatment'"/>
+                        <button name="action_transfer" string="Chuyển viện" type="object" class="hospital-btn btn-warning" invisible="state not in ['in_treatment']"/>
+                        <button name="action_deceased" string="Tử vong" type="object" class="hospital-btn btn-danger" invisible="state not in ['in_treatment']"/>
+                        <button name="action_draft" string="Đặt lại nháp" type="object" class="hospital-btn btn-secondary" invisible="state not in ['admitted', 'in_treatment', 'discharged', 'transferred', 'deceased']"/>
+                        <button name="action_delete" string="Xóa bệnh nhân" type="object" class="hospital-btn btn-danger" invisible="state in ['admitted', 'in_treatment']"/>
                         <field name="state" widget="statusbar" statusbar_visible="draft,admitted,in_treatment,discharged"/>
                     </header>
                     <sheet>
